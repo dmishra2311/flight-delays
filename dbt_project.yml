@@ -1,0 +1,13 @@
+name: 'flights'
+version: '1.0.0'
+profile: 'flights'
+
+model-paths: ["models"]
+target-path: "target"
+
+models:
+  flights:
+    +materialized: table
+
+vars:
+  raw_path: 'data/raw'

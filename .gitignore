@@ -1,0 +1,9 @@
+data/
+target/
+logs/
+dbt_packages/
+exports/flights.duckdb 
+*.duckdb
+flights.duckdb
+disaster.duckdb
+__pycache__/
