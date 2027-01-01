@@ -1,0 +1,31 @@
+select
+    FL_DATE::date                    as flight_date,
+    OP_UNIQUE_CARRIER                as carrier,
+    OP_CARRIER_FL_NUM                as flight_num,
+    TAIL_NUM                         as tail_num,
+    ORIGIN_AIRPORT_ID                           as origin,
+    DEST_AIRPORT_ID                             as dest,
+    ORIGIN_STATE_ABR                 as origin_state,
+    DEST_STATE_ABR                   as dest_state,
+    CRS_DEP_TIME                     as sched_dep_hhmm,
+    CRS_ARR_TIME                     as sched_arr_hhmm,
+    DISTANCE                         as distance_miles,
+    DEP_DELAY                        as dep_delay_min,
+    ARR_DELAY                        as arr_delay_min,
+    TAXI_OUT                         as taxi_out_min,
+    TAXI_IN                          as taxi_in_min,
+    CARRIER_DELAY                    as delay_carrier_min,
+    WEATHER_DELAY                    as delay_weather_min,
+    NAS_DELAY                        as delay_nas_min,
+    SECURITY_DELAY                   as delay_security_min,
+    LATE_AIRCRAFT_DELAY              as delay_late_aircraft_min,
+    CANCELLATION_CODE                as cancellation_code,
+    CANCELLED = 1                    as is_cancelled,
+    DIVERTED  = 1                    as is_diverted,
+    CANCELLATION_CODE = 'B'          as is_weather_cancel,
+    ARR_DEL15 = 1                    as is_delayed_15,
+    ARR_DELAY is not null            as did_fly,
+    coalesce(CANCELLED = 1, false)
+      or coalesce(DIVERTED = 1, false)
+      or coalesce(ARR_DEL15 = 1, false) as is_disrupted
+from {{ ref('stg_ontime') }}

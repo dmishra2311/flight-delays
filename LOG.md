@@ -18,3 +18,18 @@ Found: cancellation and delay are largely independent, not inversely
 Next: session 2, dwh_flights model with disruption flags + dbt tests.
 Questions: why is Sep the lowest weather-cancellation month of the year
   despite being hurricane season?
+
+
+
+  ## 2026-12-31
+Did: Session 2. dwh_flights model with typed columns and disruption
+  flags (is_cancelled, is_weather_cancel, is_delayed_15, did_fly,
+  is_disrupted). Found the true grain.
+Found: key is carrier + flight_num + flight_date + origin_id + dest_id.
+  Tail + date + origin is NOT unique — an aircraft touches its hub
+  several times a day (that rotation is the cascade signal for later).
+  One duplicate in 6M on the 4-column key: F9 3237, 2026-01-04 from JFK,
+  same 06:59 departure, two destinations, both cancelled code A. A
+  schedule revision captured twice. So a cancelled row isn't always a
+  service that would have operated.
+Next: session 3, agg_route_month.

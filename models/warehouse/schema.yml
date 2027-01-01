@@ -1,0 +1,12 @@
+version: 1
+
+models:
+  - name: dwh_flights
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - flight_date
+            - carrier
+            - flight_num
+            - origin
+            - dest
